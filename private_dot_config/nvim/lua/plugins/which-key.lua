@@ -18,7 +18,6 @@ require('which-key').setup({
         { '<leader>e', group = 'explorer' },
         { '<leader>f', group = 'find' },
         { '<leader>g', group = 'git' },
-        { '<leader>gg', group = 'git pickers' },
         { '<leader>gm', group = 'git merge' },
         { '<leader>gr', group = 'git rebase' },
         { '<leader>r', group = 'run' },

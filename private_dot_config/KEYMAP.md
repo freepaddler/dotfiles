@@ -563,13 +563,13 @@ C-t                  nvim notes popup   promote popup to new tab
 C-a                  nvim notes popup   create note in popup
 C-s                  nvim notes popup   create scratch in popup
 
-<leader>ggf          nvim normal        telescope git files
-<leader>ggs          nvim normal        telescope git status files
-<leader>ggl          nvim normal        telescope git log
-<leader>ggF          nvim normal        telescope current file git log
-<leader>ggL          nvim normal/visual telescope current line/range git log
-<leader>ggb          nvim normal        telescope git branches
-<leader>ggS          nvim normal        telescope git stash
+<leader>gf           nvim normal        telescope git files
+<leader>gs           nvim normal        telescope git status files
+<leader>gl           nvim normal        telescope git log
+<leader>gF           nvim normal        telescope current file git log
+<leader>gL           nvim normal/visual telescope current line/range git log
+<leader>gb           nvim normal        telescope git branches
+<leader>gS           nvim normal        telescope git stash
 ```
 
 Fugitive is disabled.
