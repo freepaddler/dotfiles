@@ -442,6 +442,7 @@ C-c                  nvim insert        escape
 C-s                  nvim normal        save file
 jj                   nvim insert        escape
 jk                   nvim insert        escape
+Cmd-v                neovide insert/cmdline paste from system clipboard on macOS
 
 <leader>y            nvim normal/visual yank to clipboard
 <leader>Y            nvim normal        yank to clipboard until EOF

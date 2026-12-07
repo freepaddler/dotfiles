@@ -1,0 +1,7 @@
+com.neovide.neovide   public.plain-text             all
+
+# .dat: use the type Finder assigns to the file.
+com.neovide.neovide   dyn.ah62d4rv4ge80k2py         all
+
+org.mozilla.firefox   net.daringfireball.markdown   viewer
+com.neovide.neovide   net.daringfireball.markdown   editor

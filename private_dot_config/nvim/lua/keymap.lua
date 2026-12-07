@@ -82,6 +82,13 @@ map('i', '<M-k>', function() leave_insert_then_navigate('k', 'U') end, { desc = 
 map('i', '<M-l>', function() leave_insert_then_navigate('l', 'R') end, { desc = 'Navigate right' })
 
 -- Clipboard
+if vim.g.neovide and vim.fn.has('mac') == 1 then
+    map('i', '<D-v>', function()
+        vim.api.nvim_paste(vim.fn.getreg('+'), true, -1)
+    end, { desc = 'Paste from system clipboard' })
+    map('c', '<D-v>', '<C-r><C-r>+', { desc = 'Paste from system clipboard' })
+end
+
 map({ 'n', 'v' }, '<leader>y', [["+y]], { desc = 'Yank to clipboard' })
 map('n', '<leader>Y', [["+Y]], { desc = 'Yank until EOF to clipboard' })
 map({ 'n', 'v' }, '<leader>p', [["+p]], { desc = 'Paste after from clipboard' })
