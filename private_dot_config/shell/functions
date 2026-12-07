@@ -30,6 +30,40 @@ where() {
     command -v "$1"
 }
 
+unalias e 2>/dev/null || :
+e() {
+    "$EDITOR" "$@"
+}
+
+ediff() (
+    dirs=0
+    for item do
+        if [ -d "$item" ]; then
+            dirs=$((dirs + 1))
+        elif [ ! -f "$item" ]; then
+            printf 'not a file or directory: %s\n' "$item" >&2
+            return 1
+        fi
+    done
+
+    if [ "$dirs" -eq 0 ]; then
+        e -d -- "$@"
+    elif [ "$dirs" -ne "$#" ]; then
+        echo 'cannot diff files and directories' >&2
+        return 1
+    elif ! command -v nvim >/dev/null 2>&1; then
+        echo 'cannot diff directories without Neovim' >&2
+        return 1
+    else
+        # Let Neovim read literal paths from the environment.
+        case $# in
+            2) left=$1 right=$2 nvim -c 'DiffviewDiffDirs `=$left` `=$right`' ;;
+            3) left=$1 right=$2 out=$3 nvim -c 'DiffviewDiffDirs `=$left` `=$right` `=$out`' ;;
+            *) echo 'expected two or three directories' >&2; return 1 ;;
+        esac
+    fi
+)
+
 du1() {
     du -hd1 "$@" | sort -h
 }

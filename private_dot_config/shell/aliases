@@ -5,13 +5,11 @@ alias resrc=". ~/.profile"
 _env_shell zsh && alias resrc=". ~/.zprofile && . ~/.zshrc"
 _env_shell bash && alias resrc=". ~/.bash_profile"
 
-alias v="$EDITOR"
-
 alias root="su -m root"
 alias sudo="sudo "
 alias sudos="sudo -E bash"
 alias doas="doas "
-alias hosts="v /etc/hosts"
+alias hosts='"$EDITOR" /etc/hosts'
 
 # navigation
 alias ..="cd .."
