@@ -10,6 +10,11 @@ run  = "cd ~/Documents"
 desc = "Cd to ~/Documents"
 
 [[mgr.prepend_keymap]]
+on   = [ "g", "b" ]
+run  = "cd ~/Dropbox"
+desc = "Cd to ~/Dropbox"
+
+[[mgr.prepend_keymap]]
 on   = [ "g", "l" ]
 run  = "cd ~/Downloads"
 desc = "Cd to ~/Downloads"

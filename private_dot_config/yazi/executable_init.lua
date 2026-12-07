@@ -24,8 +24,8 @@ Status:children_add(function()
 end, 500, Status.RIGHT)
 
 require("full-border"):setup {
-	-- Available values: ui.Border.PLAIN, ui.Border.ROUNDED
-	type = ui.Border.ROUNDED,
+	-- Available values: "plain", "rounded"
+	set = "rounded",
 }
 
 th.git = th.git or {}

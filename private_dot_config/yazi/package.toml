@@ -1,54 +1,54 @@
 [[plugin.deps]]
 use = "yazi-rs/plugins:smart-enter"
-rev = "5c7973c"
+rev = "bebf713"
 hash = "187cc58ba7ac3befd49c342129e6f1b6"
 
 [[plugin.deps]]
 use = "yazi-rs/plugins:full-border"
-rev = "5c7973c"
-hash = "7b625412411be411153886894d9acaf"
+rev = "bebf713"
+hash = "17ebde15c4349f90aedbc45984b98db2"
 
 [[plugin.deps]]
 use = "yazi-rs/plugins:chmod"
-rev = "5c7973c"
-hash = "5b1c276b75cae91cbbdbe7863f39a540"
+rev = "bebf713"
+hash = "87472b05a8c420100f6a2b9cde1e7746"
 
 [[plugin.deps]]
 use = "yazi-rs/plugins:git"
-rev = "5c7973c"
-hash = "88e56a64b7ce7c4314427452343fef17"
+rev = "bebf713"
+hash = "347cc6b190eb0c2fd60513cc7ae37412"
 
 [[plugin.deps]]
 use = "yazi-rs/plugins:mount"
-rev = "5c7973c"
-hash = "e3260d0b1feded8c8e3ae3afa1169e30"
+rev = "bebf713"
+hash = "87c6735e90fec4b6d8aca02451dde8a6"
 
 [[plugin.deps]]
 use = "yazi-rs/plugins:smart-paste"
-rev = "5c7973c"
-hash = "3f8d49413bc8691b4c652eb417a20178"
+rev = "bebf713"
+hash = "5be02722d97561b6f7aec22429aa00be"
 
 [[plugin.deps]]
 use = "yazi-rs/plugins:piper"
-rev = "5c7973c"
-hash = "e0d59bd47866a6a574c74574097e5070"
+rev = "bebf713"
+hash = "d1e0499cae5f3aeb628c267616d4b682"
 
 [[plugin.deps]]
 use = "pirafrank/what-size"
-rev = "179ebf6"
-hash = "57056b9728006881d580ccabe8154a9c"
+rev = "1cb456f"
+hash = "7699acf73a1079f8a4afef5cec84ce73"
 
 [[plugin.deps]]
 use = "yazi-rs/plugins:zoom"
-rev = "8577ec8"
-hash = "e8e279463ee99c940e6945a14cf4aa9e"
+rev = "bebf713"
+hash = "558bbb58e3dd36d488280a8f10e7b904"
 
 [[flavor.deps]]
 use = "AdithyanA2005/nord"
-rev = "34970be"
-hash = "6e1d257f00b540acbeb194082ce073c2"
+rev = "5bafa82"
+hash = "5b64f098ab4b867de90561685c8f9b32"
 
 [[flavor.deps]]
 use = "yazi-rs/flavors:catppuccin-macchiato"
-rev = "4770a34"
-hash = "67f2240fd9c98f21714527a24cd672f8"
+rev = "38c08d8"
+hash = "24f465f7b5df0a91b8e7190d926f2bc2"

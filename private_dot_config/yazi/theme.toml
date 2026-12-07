@@ -1,3 +1,5 @@
 [flavor]
 #dark = "nord"
+#light = "nord"
 dark = "catppuccin-macchiato"
+light = "catppuccin-macchiato"
