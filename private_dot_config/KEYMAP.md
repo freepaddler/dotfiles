@@ -493,6 +493,13 @@ jk                   nvim insert        escape
 ]d                   nvim normal        diagnostic next
 [d                   nvim normal        diagnostic previous
 
+[c                   nvim normal        diff: previous change
+]c                   nvim normal        diff: next change
+do                   nvim normal        diff: get block from other window
+dp                   nvim normal        diff: put block into other window
+dO                   nvim normal        diff: get current line from other window
+dP                   nvim normal        diff: put current line into other window
+
 <leader>xx           nvim normal        toggle workspace diagnostics in Trouble
 <leader>xX           nvim normal        toggle buffer diagnostics in Trouble
 <leader>xL           nvim normal        toggle location list in Trouble
@@ -661,6 +668,11 @@ jk                   vim insert        escape
 <leader>bD           vim normal        delete all buffers except current
 [b                    vim normal        previous buffer
 ]b                    vim normal        next buffer
+
+do                   vim normal        diff: get block from other window
+dp                   vim normal        diff: put block into other window
+dO                   vim normal        diff: get current line from other window
+dP                   vim normal        diff: put current line into other window
 
 <leader><Tab>c       vim normal        new tab
 <leader><Tab>d       vim normal        delete current tab

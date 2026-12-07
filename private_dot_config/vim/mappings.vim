@@ -38,6 +38,12 @@ vnoremap <Left> :echo "Use h"<CR>
 vnoremap <Right> :echo "Use l"<CR>
 
 if has('eval')
+    " dO / dP copy one diff line; do / dp copy the whole change.
+    if has('diff')
+        onoremap <silent> <expr> O &diff && v:operator ==# 'd' ? "\<Esc>:.diffget\<CR>" : 'O'
+        onoremap <silent> <expr> P &diff && v:operator ==# 'd' ? "\<Esc>:.diffput\<CR>" : 'P'
+    endif
+
     function! s:NavigateWindowOrTmux(vim_direction, tmux_direction) abort
         let l:before = winnr()
         execute 'wincmd ' . a:vim_direction

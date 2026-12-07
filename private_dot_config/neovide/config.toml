@@ -1,0 +1,18 @@
+system-native-tabs = false # macOS only
+system-pinned-hotkey = "" # macOS only
+system-switcher-hotkey = "" # macOS only
+system-new-window-hotkey = "cmd+n" # macOS only
+system-hide-hotkey = "" # macOS only
+system-hide-others-hotkey = "" # macOS only
+system-quit-hotkey = "cmd+q" # macOS only
+system-minimize-hotkey = "" # macOS only
+system-fullscreen-hotkey = "" # macOS only
+system-show-all-tabs-hotkey = "" # macOS only
+system-tab-prev-hotkey = "" # macOS only
+system-tab-next-hotkey = "" # macOS only
+tabs = true
+
+[font]
+normal = ["MesloLGS Nerd Font"]
+size = 11
+

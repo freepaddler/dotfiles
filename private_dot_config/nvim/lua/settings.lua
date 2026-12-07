@@ -17,7 +17,7 @@ vim.opt.updatetime = 200      -- be more responsive (default 4000ms)
 vim.opt.timeoutlen = 2000
 
 vim.opt.termguicolors = true
-vim.opt.guicursor = '' -- avoid cursor mutations
+vim.opt.guicursor = 'n:block,i:ver15,v-ve:hor15'
 vim.opt.winborder = 'rounded'
 
 vim.opt.wrap = true
@@ -38,6 +38,38 @@ vim.opt.relativenumber = true -- relative numbers
 vim.opt.colorcolumn = '81'    -- higlight column 81
 vim.opt.signcolumn = 'yes'    -- always who sign column
 
+local diff_add = vim.fn.hlID('DiffAdd')
+local function diff_marker()
+    if vim.v.virtnum ~= 0 then return ' ' end
+    local highlight = vim.fn.diff_hlID(vim.v.lnum, 1)
+    if highlight == 0 then return ' ' end
+    if highlight == diff_add then return '%#DiffAddMarker#+%*' end
+    return '%#DiffChangeMarker#│%*'
+end
+
+-- Keep the fold, sign and number columns around the diff marker.
+local diff_column = "%C%s%{%v:lua.require'settings'.diff_marker()%}%=%l "
+local function update_diff_column(win)
+    local options = vim.wo[win][0]
+    if options.diff and options.statuscolumn == '' then
+        options.statuscolumn = diff_column
+    elseif not options.diff and options.statuscolumn == diff_column then
+        options.statuscolumn = ''
+    end
+end
+
+vim.api.nvim_create_autocmd('OptionSet', {
+    pattern = 'diff',
+    callback = function() update_diff_column(0) end,
+})
+vim.api.nvim_create_autocmd('VimEnter', {
+    callback = function()
+        for _, win in ipairs(vim.api.nvim_list_wins()) do
+            update_diff_column(win)
+        end
+    end,
+})
+
 -- search
 vim.opt.hlsearch = true     -- last search
 vim.opt.incsearch = true    -- incremental
@@ -55,3 +87,5 @@ vim.opt.splitbelow = true -- split always down
 -- docs window size
 vim.g.ui_docs_max_width = 120
 vim.g.ui_docs_max_height = 40
+
+return { diff_marker = diff_marker }

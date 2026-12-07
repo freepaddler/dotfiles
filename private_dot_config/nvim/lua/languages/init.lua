@@ -1,5 +1,6 @@
 local module_names = {
     'languages.lua',
+    'languages.go',
     'languages.shell',
     'languages.docker',
     'languages.terraform',

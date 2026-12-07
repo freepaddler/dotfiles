@@ -30,6 +30,12 @@ set relativenumber      " relative numbers
 set colorcolumn=81      " higlight column 81
 set signcolumn=yes      " always who sign column
 
+" Steady bar in Insert and block on return to Normal in xterm-compatible terminals.
+if !has('gui_running') && &term =~# '^\%(xterm\|screen\|tmux\|alacritty\|foot\|ghostty\)'
+    let &t_SI = "\e[6 q"
+    let &t_EI = "\e[2 q"
+endif
+
 " statusline
 if has('statusline')
     set laststatus=2        " statusline show always

@@ -52,6 +52,19 @@ map('v', 'J', [[:m '>+1<CR>gv=gv]], { desc = 'Move selection line down' })
 map('v', 'K', [[:m '<-2<CR>gv=gv]], { desc = 'Move selection line up' })
 map('n', 'J', 'mzJ`z', { desc = 'Join line and keep cursor position' })
 
+-- After d, Neovim reads the next key in operator-pending mode.
+local function diff_line(key, command, desc)
+    map('o', key, function()
+        if vim.wo.diff and vim.v.operator == 'd' then
+            return '<Esc><Cmd>.' .. command .. '<CR>'
+        end
+        return key
+    end, { expr = true, desc = desc })
+end
+
+diff_line('O', 'diffget', 'Diff: get line')
+diff_line('P', 'diffput', 'Diff: put line')
+
 -- Block cursor keys for navigation, but keep them available in insert-mode prompts
 map({ 'n', 'v' }, '<Up>', [[<cmd>echo 'Use k'<CR>]])
 map({ 'n', 'v' }, '<Down>', [[<cmd>echo 'Use j'<CR>]])
