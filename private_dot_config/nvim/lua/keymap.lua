@@ -117,6 +117,8 @@ map('n', '<leader>bl', '<C-^>', { desc = 'Last buffer' })
 -- Tabs
 map('n', '[t', 'gT', { desc = 'Previous tab' })
 map('n', ']t', 'gt', { desc = 'Next tab' })
+map('n', '[<Tab>', 'gT', { desc = 'Previous tab' })
+map('n', ']<Tab>', 'gt', { desc = 'Next tab' })
 map('n', '<leader><Tab>d', '<cmd>tabclose<CR>', { desc = 'Delete current tab' })
 map('n', '<leader><Tab>D', '<cmd>tabonly<CR>', { desc = 'Delete other tabs' })
 map('n', '<leader><Tab>c', '<cmd>tabnew<CR>', { desc = 'Create tab' })

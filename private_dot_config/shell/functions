@@ -35,7 +35,33 @@ e() {
     "$EDITOR" "$@"
 }
 
-ediff() (
+eg() {
+    neovide --fork --reuse-instance --tabs --no-stdin "$@"
+}
+
+ediff() {
+    _editor_diff e nvim "$@"
+}
+
+egdiff() {
+    _editor_diff _neovide_diff _neovide_diff "$@"
+}
+
+_neovide_diff() {
+    if [ "$1" = -d ]; then
+        # Neovide takes file paths before the separator and Neovim flags after it.
+        shift 2
+        neovide --fork --no-tabs --no-stdin "$@" -- -d
+    else
+        neovide --fork --no-tabs --no-stdin -- "$@"
+    fi
+}
+
+_editor_diff() (
+    file_editor=$1
+    directory_editor=$2
+    shift 2
+
     dirs=0
     for item do
         if [ -d "$item" ]; then
@@ -47,7 +73,7 @@ ediff() (
     done
 
     if [ "$dirs" -eq 0 ]; then
-        e -d -- "$@"
+        "$file_editor" -d -- "$@"
     elif [ "$dirs" -ne "$#" ]; then
         echo 'cannot diff files and directories' >&2
         return 1
@@ -57,8 +83,8 @@ ediff() (
     else
         # Let Neovim read literal paths from the environment.
         case $# in
-            2) left=$1 right=$2 nvim -c 'DiffviewDiffDirs `=$left` `=$right`' ;;
-            3) left=$1 right=$2 out=$3 nvim -c 'DiffviewDiffDirs `=$left` `=$right` `=$out`' ;;
+            2) left=$1 right=$2 "$directory_editor" -c 'DiffviewDiffDirs `=$left` `=$right`' ;;
+            3) left=$1 right=$2 out=$3 "$directory_editor" -c 'DiffviewDiffDirs `=$left` `=$right` `=$out`' ;;
             *) echo 'expected two or three directories' >&2; return 1 ;;
         esac
     fi

@@ -126,6 +126,8 @@ if has('eval')
     " Tabs
     nnoremap [t gT
     nnoremap ]t gt
+    nnoremap [<Tab> gT
+    nnoremap ]<Tab> gt
     nnoremap <leader><Tab>d :tabclose<CR>
     nnoremap <leader><Tab>D :tabonly<CR>
     nnoremap <leader><Tab>c :tabnew<CR>

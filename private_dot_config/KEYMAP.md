@@ -485,6 +485,8 @@ jk                   nvim insert        escape
 <leader><Tab>1..9    nvim normal        go to tab 1..9
 [t                    nvim normal        previous tab
 ]t                    nvim normal        next tab
+[<Tab>                nvim normal        previous tab
+]<Tab>                nvim normal        next tab
 
 ]q                   nvim normal        next Trouble or quickfix item and center
 [q                   nvim normal        previous Trouble or quickfix item and center
@@ -686,6 +688,8 @@ dP                   vim normal        diff: put current line into other window
 <leader><Tab>1..9    vim normal        go to tab 1..9
 [t                    vim normal        previous tab
 ]t                    vim normal        next tab
+[<Tab>                vim normal        previous tab
+]<Tab>                vim normal        next tab
 
 ]q                   vim normal        quickfix next
 [q                   vim normal        quickfix previous
