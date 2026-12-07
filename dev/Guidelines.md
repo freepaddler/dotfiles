@@ -54,6 +54,16 @@ Add a descriptive prefix to the default filename:
 └── postgres.compose.yml
 ```
 
+### Versioning Control Files
+
+- `package.env` defines the package and container image name, target package
+  version, and package metadata. See [Package versions](#packages-versions).
+- `versions.env` records versions of external components used by the build,
+  such as base images.
+
+Both files are optional. Projects that use mise can define the same
+environment variables under `[env]` in `mise.toml`.
+
 ### Docker Runtime
 
 Use either layout for bind mounts.
@@ -100,6 +110,16 @@ Extend these rules in the root or component-level `.gitignore` files as needed.
 /volumes/
 ```
 
+## .dockerignore
+
+Place `.dockerignore` at the root of the Docker build context. Exclude
+`volumes` and `.cache` at the context root by default.
+
+```text
+volumes
+.cache
+```
+
 ## Artifact Versions and Build Metadata
 
 ### Versions
@@ -107,10 +127,54 @@ Extend these rules in the root or component-level `.gitignore` files as needed.
 - `X.Y.Z` is the release version (major, minor, patch). Releases use Git tags `vX.Y.Z`.
 - Derivative number `n` uses Git tag `vX.Y.Z_n`, Docker tag `X.Y.Z_n`, and package version base `X.Y.Z.n`. Use positive integers for `n` without leading zeros.
 
-### Channels
+### Channels (ephemeral)
 
-- **`stable`** publishes release and derivative builds from Git tags. Docker uses `X.Y.Z` for releases and `X.Y.Z_n` for derivatives, with moving tags `X` and `X.Y` for the latest release in each series.
-- **`dev`** publishes branch builds. Docker uses `latest`. DEB, APK, Arch, and RPM use the target release version and the build run number.
+- **`stable`** includes fixed releases, derivatives, and moving production tags.
+- **`current`** includes moving Docker tags for `main` and test branches. DEB, APK, Arch, and RPM use the target release version and the build run number.
+
+### Container tags
+
+Derive the Docker tag solely from the Git ref.
+
+| Git ref                                                 | Docker tag                                       | channel | Purpose                                                         |
+| ------------------------------------------------------- | ------------------------------------------------ | ------- | --------------------------------------------------------------- |
+| Branch `main`                                           | `latest`                                         | current | Moving tag for builds from `main`                               |
+| Branch `vX`                                             | `X`                                              | stable  | Moving production tag for a major series                        |
+| Branch `vX.Y`                                           | `X.Y`                                            | stable  | Moving production tag for a minor series                        |
+| Branch `dev/X` or `devel/X`                             | `X-latest`                                       | current | Moving test tag for a major series                              |
+| Branch `dev/X.Y` or `devel/X.Y`                         | `X.Y-latest`                                     | current | Moving test tag for a minor series                              |
+| Branch `release/X.Y.Z` or `hotfix/X.Y.Z`                | `X.Y.Z-latest`                                   | current | Moving test tag for an upcoming release                         |
+| Branch `feat/<slug>`, `feature/<slug>`, or `fix/<slug>` | `feat-<slug>`, `feature-<slug>`, or `fix-<slug>` | current | Moving test tag. The slug is one segment matching `[a-z0-9-]+`. |
+| Git tag `vX.Y.Z`                                        | `X.Y.Z`                                          | stable  | Fixed release tag                                               |
+| Git tag `vX.Y.Z_n`                                      | `X.Y.Z_n`                                        | stable  | Fixed derivative tag                                            |
+
+Each moving production tag follows its corresponding branch. For example,
+pushing _tag_ `v7.1.3` publishes `7.1.3`. Updating the `v7.1` _branch_ moves `7.1`.
+
+### Packages versions
+
+For branch builds, use `PKG_VERSION` as the target release version.
+For release builds, derive the version from the Git tag.
+
+Example `package.env`:
+
+```dotenv
+PKG_NAME=my-tool
+PKG_VERSION=1.7.2
+PKG_MAINTAINER="Human Name <mail@domain.com>"
+PKG_HOMEPAGE=https://example.org/docs/
+```
+
+- `PKG_NAME` is the optional name used for both the package and the container image.
+- `PKG_VERSION` is the target release version for branch builds.
+- `PKG_MAINTAINER` is the package maintainer's name and email.
+- `PKG_HOMEPAGE` is the project website or documentation URL. If unset,
+  use the full repository URL.
+
+Explicit job environment values override values from `package.env`.
+
+`N` is the repository-wide build number. It increases with each new run
+across branches and workflows. Reruns reuse the original number.
 
 For target release `X.Y.Z`, build run number `N`, and derivative number `n`:
 
@@ -121,7 +185,13 @@ For target release `X.Y.Z`, build run number `N`, and derivative number `n`:
 | Arch    | `X.Y.ZpreN-1`   | `X.Y.Z-1`        | `X.Y.Z.n-1`         |
 | RPM     | `X.Y.Z~dev.N-1` | `X.Y.Z-1`        | `X.Y.Z.n-1`         |
 
-Within a target release, increasing `N` increases the package version. Reruns keep the same number. Package versions sort in this order: dev builds, the release, its derivatives in order of `n`, then the next patch release.
+Within a target release, increasing `N` increases the package version. Package versions sort in this order: dev builds, the release, its derivatives in order of `n`, then the next patch release.
+
+Tag the release commit while `PKG_VERSION` still contains the version being
+released. After tagging, advance `PKG_VERSION` on the branch where development
+continues. For example, tag `v1.7.1`, then set
+`PKG_VERSION=1.7.2` on `main`. If that branch has already moved to a higher
+target version, keep it.
 
 ### Metadata
 
@@ -131,18 +201,18 @@ Within a target release, increasing `N` increases the package version. Reruns ke
 | `buildCommit`  | Full Git SHA of the source used for the build               |
 | `buildRef`     | Full Git ref that triggered the build                       |
 | `buildVersion` | `ref_name` without the leading `v`, only for `ref_type=tag` |
-| `source`       | Project repository URL                                      |
+| `homepage`     | Project website or documentation URL. Defaults to the repository URL. |
 | `author`       | `Victor Chu <chu@vchu.net>`                                 |
 
 ### Build Metadata
 
-| Key            | Startup `BuildInfo` | Docker label                        | Package `build-info.json` | Package field                                             |
-| -------------- | ------------------- | ----------------------------------- | ------------------------- | --------------------------------------------------------- |
-| `buildDate`    | `buildDate`         | `org.opencontainers.image.created`  | `build_date`              |                                                           |
-| `buildCommit`  | `buildCommit`       | `org.opencontainers.image.revision` | `build_commit`            |                                                           |
-| `buildRef`     | `buildRef`          | `net.vchu.dev.build.ref`            | `build_ref`               |                                                           |
-| `buildVersion` | `buildVersion`      | `org.opencontainers.image.version`  | `build_version`           |                                                           |
-| `source`       |                     | `org.opencontainers.image.source`   |                           | `Homepage` (DEB), `url` (APK, Arch), `URL` (RPM)          |
+| Key            | Startup `BuildInfo` | Docker label                        | Package `build-info.json` | Package field                                                               |
+| -------------- | ------------------- | ----------------------------------- | ------------------------- | --------------------------------------------------------------------------- |
+| `buildDate`    | `buildDate`         | `org.opencontainers.image.created`  | `build_date`              |                                                                             |
+| `buildCommit`  | `buildCommit`       | `org.opencontainers.image.revision` | `build_commit`            |                                                                             |
+| `buildRef`     | `buildRef`          | `net.vchu.dev.build.ref`            | `build_ref`               |                                                                             |
+| `buildVersion` | `buildVersion`      | `org.opencontainers.image.version`  | `build_version`           |                                                                             |
+| `homepage`     |                     | `org.opencontainers.image.url`      |                           | `Homepage` (DEB), `url` (APK, Arch), `URL` (RPM)                            |
 | `author`       |                     | `org.opencontainers.image.authors`  |                           | `Maintainer` (DEB), `maintainer` (APK), `packager` (Arch), `Packager` (RPM) |
 
 - Report `BuildInfo` on binary startup. CI includes `/usr/share/<package-name>/build-info.json` in every package.
@@ -151,13 +221,13 @@ Within a target release, increasing `N` increases the package version. Reruns ke
 
 ### Actions Variables
 
-| Context key | Environment variable | Use |
-| --- | --- | --- |
-| `github.sha` | `GITHUB_SHA` | Commit that triggered the run |
-| `github.ref` | `GITHUB_REF` | Full Git ref, such as `refs/heads/main` |
-| `github.ref_type` | `GITHUB_REF_TYPE` | `branch` or `tag` for builds published by these rules |
-| `github.ref_name` | `GITHUB_REF_NAME` | Branch or tag name, such as `main` or `v1.5.0_2` |
-| `github.run_number` | `GITHUB_RUN_NUMBER` | Build run number used in development package versions |
+| Context key         | Environment variable | Use                                                   |
+| ------------------- | -------------------- | ----------------------------------------------------- |
+| `github.sha`        | `GITHUB_SHA`         | Commit that triggered the run                         |
+| `github.ref`        | `GITHUB_REF`         | Full Git ref, such as `refs/heads/main`               |
+| `github.ref_type`   | `GITHUB_REF_TYPE`    | `branch` or `tag` for builds published by these rules |
+| `github.ref_name`   | `GITHUB_REF_NAME`    | Branch or tag name, such as `main` or `v1.5.0_2`      |
+| `github.run_number` | `GITHUB_RUN_NUMBER`  | Build run number used in development package versions |
 
 Use these names in GitHub Actions and Forgejo Actions. [GitHub Actions variables](https://docs.github.com/en/actions/reference/workflows-and-actions/variables), [Forgejo Actions reference](https://forgejo.org/docs/latest/user/actions/reference/)
 

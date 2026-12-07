@@ -6,6 +6,11 @@ return {
     lsp = {
         marksman = {},
     },
+    filetypes = {
+        extension = {
+            mdx = 'markdown.mdx',
+        },
+    },
     formatters = {
         ['markdown-toc'] = {
             condition = function(_, ctx)
