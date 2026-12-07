@@ -17,7 +17,7 @@
     {{- end }}
 
 [diff]
-    tool = {{ if lookPath "nvim" }}nvimdiff{{ else }}vimdiff{{ end }}
+    tool = {{ if lookPath "nvim" }}diffview{{ else }}vimdiff{{ end }}
     algorithm = histogram
     colorMoved = zebra
     colorMovedWS = allow-indentation-change
@@ -30,6 +30,11 @@
 
 [difftool]
     prompt = false
+{{- if lookPath "nvim" }}
+
+[difftool "diffview"]
+    cmd = "sh \"${XDG_CONFIG_HOME:-$HOME/.config}/git/diffview.sh\" \"$LOCAL\" \"$REMOTE\""
+{{- end }}
 
 [rerere]
     enabled = true

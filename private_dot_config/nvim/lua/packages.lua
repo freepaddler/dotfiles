@@ -115,6 +115,20 @@ local plugins = {
         end,
     },
     {
+        'dlyongemallo/diffview-plus.nvim',
+        version = '*',
+        cmd = {
+            'DiffviewOpen',
+            'DiffviewToggle',
+            'DiffviewFileHistory',
+            'DiffviewDiffFiles',
+            'DiffviewDiffDirs',
+            'DiffviewMergeFiles',
+            'DiffviewWorktreeOverview',
+            'DiffviewLog',
+        },
+    },
+    {
         'kristijanhusak/vim-dadbod-ui',
         dependencies = {
             { 'tpope/vim-dadbod', lazy = true },
