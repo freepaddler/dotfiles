@@ -77,8 +77,7 @@ endif
 
 " reload
 set lz                  " lazy redraw
-set autoread            " reload if changed out of vim, and no local changes
-au CursorHold,CursorHoldI * checktime " reload on cursor hold/invoke default 4s
+set noautoread          " reload from disk only on request
 
 " command mode
 set wildmenu            " visual autocomplete for command menu

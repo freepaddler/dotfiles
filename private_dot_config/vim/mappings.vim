@@ -122,6 +122,7 @@ if has('eval')
     nnoremap <leader>bn :bnext<CR>
     nnoremap <leader>bp :bprevious<CR>
     nnoremap <leader>bl <C-^>
+    nnoremap <leader>br :edit<CR>
 
     " Tabs
     nnoremap [t gT

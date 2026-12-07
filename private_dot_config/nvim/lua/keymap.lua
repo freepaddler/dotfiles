@@ -120,6 +120,7 @@ end, { desc = 'Delete other buffers' })
 map('n', '<leader>bn', ':bnext<CR>', { desc = 'Next buffer' })
 map('n', '<leader>bp', ':bprevious<CR>', { desc = 'Previous buffer' })
 map('n', '<leader>bl', '<C-^>', { desc = 'Last buffer' })
+map('n', '<leader>br', '<cmd>edit<CR>', { desc = 'Reload buffer from disk' })
 
 -- Tabs
 map('n', '[t', 'gT', { desc = 'Previous tab' })

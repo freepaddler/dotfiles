@@ -469,6 +469,7 @@ Cmd-v                neovide insert/cmdline paste from system clipboard on macOS
 <leader>bn           nvim normal        next buffer
 <leader>bp           nvim normal        previous buffer
 <leader>bl           nvim normal        last buffer
+<leader>br           nvim normal        reload buffer from disk if unmodified
 <leader>bd           nvim normal        delete current buffer
 <leader>bD           nvim normal        delete all buffers except current
 [b                    nvim normal        previous buffer
@@ -569,7 +570,11 @@ C-s                  nvim notes popup   create scratch in popup
 <leader>ggL          nvim normal/visual telescope current line/range git log
 <leader>ggb          nvim normal        telescope git branches
 <leader>ggS          nvim normal        telescope git stash
+```
 
+Fugitive is disabled.
+
+<!--
 <leader>gs           nvim normal        fugitive Git
 <leader>gf           nvim normal        fugitive fetch --prune
 <leader>gF           nvim normal        fugitive fetch --all --prune --tags
@@ -582,9 +587,12 @@ C-s                  nvim notes popup   create scratch in popup
 <leader>gma          nvim normal        fugitive merge abort
 <leader>grc          nvim normal        fugitive rebase continue
 <leader>gra          nvim normal        fugitive rebase abort
+-->
+
+```text
 <leader>et           nvim normal        toggle neo-tree filesystem at project root
 <leader>ef           nvim normal        toggle neo-tree filesystem left
-<leader>eb           nvim normal        neo-tree buffers reveal float
+<leader>eb           nvim normal        toggle neo-tree buffers left
 <leader>eg           nvim normal        toggle neo-tree git status left
 <leader>su           nvim normal        undotree toggle
 <leader>cf           nvim normal        format with conform
@@ -667,6 +675,7 @@ jk                   vim insert        escape
 <leader>bn           vim normal        next buffer
 <leader>bp           vim normal        previous buffer
 <leader>bl           vim normal        last buffer
+<leader>br           vim normal        reload buffer from disk if unmodified
 <leader>bd           vim normal        delete current buffer
 <leader>bD           vim normal        delete all buffers except current
 [b                    vim normal        previous buffer

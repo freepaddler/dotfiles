@@ -110,9 +110,10 @@ local plugins = {
     },
     {
         'tpope/vim-fugitive',
-        config = function()
-            require('plugins.fugitive')
-        end,
+        cond = false, -- Keep installed while disabled.
+        -- config = function()
+        --     require('plugins.fugitive')
+        -- end,
     },
     {
         'dlyongemallo/diffview-plus.nvim',

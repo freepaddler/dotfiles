@@ -10,7 +10,7 @@ vim.opt.undodir = vim.fn.stdpath('state') .. '/undo'
 vim.opt.undofile = true
 
 vim.opt.isfname:append('@-@') -- treat @ as filename
-vim.opt.autoread = true       -- reload on external change if no local changes
+vim.opt.autoread = false      -- reload from disk only on request
 
 vim.opt.updatetime = 200      -- be more responsive (default 4000ms)
 
