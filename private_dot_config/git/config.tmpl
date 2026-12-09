@@ -84,6 +84,25 @@
 
     root = rev-parse --show-toplevel
 
+    wt = "!f() { \
+        mode=existing; \
+        if [ \"${1-}\" = --new ]; then mode=new; shift; fi; \
+        if { [ \"$mode\" = existing ] && [ \"$#\" -ne 1 ]; } || [ \"$#\" -lt 1 ] || [ \"$#\" -gt 2 ]; then \
+            echo 'Usage: git wt <branch> | git wt --new <branch> [<start-point>]' >&2; return 2; \
+        fi; \
+        branch=$1; \
+        git check-ref-format --branch \"$branch\" >/dev/null && git check-ref-format \"refs/heads/$branch\" || return 2; \
+        main=$(git worktree list --porcelain | sed -n '1s/^worktree //p'); \
+        [ -n \"$main\" ] || return 1; \
+        target=\"${main}-worktrees/$branch\"; \
+        if [ \"$mode\" = new ]; then \
+            git worktree add -b \"$branch\" -- \"$target\" \"${2-HEAD}\"; \
+        else \
+            git show-ref --verify \"refs/heads/$branch\" >/dev/null || return 1; \
+            git worktree add -- \"$target\" \"$branch\"; \
+        fi; \
+    }; f"
+
 [http]
     postBuffer = 524288000
 
