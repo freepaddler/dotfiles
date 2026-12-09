@@ -28,3 +28,91 @@ gui:
       - "#cad3f5"
     authorColors:
       "*": "#b7bdf8"
+
+customCommands:
+  - key: 'a'
+    context: worktrees
+    description: Create worktree
+    prompts:
+      - type: input
+        title: New worktree for branch
+        key: Branch
+        suggestions:
+          command: >-
+            git for-each-ref --format='%(if)%(symref)%(then)%(else)%(refname:short)%(end)'
+            refs/heads refs/remotes
+    command: >-
+      sh -c '
+      if git show-ref --verify --quiet "refs/heads/$1"; then
+        git wt "$1";
+      elif git show-ref --verify --quiet "refs/remotes/$1"; then
+        git wt --new "${1#*/}" "refs/remotes/$1";
+      else
+        git wt --new "$1";
+      fi' sh {{ .Form.Branch | quote }}
+
+  - key: 'a'
+    context: localBranches
+    description: Create worktree from selected branch
+    prompts:
+      - type: menu
+        title: New worktree
+        key: Action
+        options:
+          - value: existing
+            name: "New worktree for '{{ .SelectedLocalBranch.Name }}'"
+            key: w
+          - value: new
+            name: "New branch and worktree from '{{ .SelectedLocalBranch.Name }}'"
+            key: n
+      - type: input
+        title: New branch and worktree name
+        key: Branch
+        condition: '{{ eq .Form.Action "new" }}'
+    command: >-
+      {{ if eq .Form.Action "new" }}
+      git wt --new {{ .Form.Branch | quote }} {{ printf "refs/heads/%s" .SelectedLocalBranch.Name | quote }}
+      {{ else }}
+      git wt {{ .SelectedLocalBranch.Name | quote }}
+      {{ end }}
+
+  - key: 'a'
+    context: remoteBranches
+    description: Create local branch and worktree from selected remote branch
+    prompts:
+      - type: input
+        title: New branch and worktree name
+        key: Branch
+        initialValue: '{{ .SelectedRemoteBranch.Name }}'
+    command: >-
+      git wt --new {{ .Form.Branch | quote }} {{ .SelectedRemoteBranch.FullRefName | quote }}
+
+  - key: 'a'
+    context: commits
+    description: Create branch and worktree from selected commit
+    prompts:
+      - type: input
+        title: New branch and worktree name
+        key: Branch
+    command: >-
+      git wt --new {{ .Form.Branch | quote }} {{ .SelectedCommit.Sha | quote }}
+
+  - key: 'a'
+    context: reflogCommits
+    description: Create branch and worktree from selected reflog entry
+    prompts:
+      - type: input
+        title: New branch and worktree name
+        key: Branch
+    command: >-
+      git wt --new {{ .Form.Branch | quote }} {{ .SelectedCommit.Sha | quote }}
+
+  - key: 'a'
+    context: tags
+    description: Create branch and worktree from selected tag
+    prompts:
+      - type: input
+        title: New branch and worktree name
+        key: Branch
+    command: >-
+      git wt --new {{ .Form.Branch | quote }} {{ printf "refs/tags/%s" .SelectedTag.Name | quote }}

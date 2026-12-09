@@ -743,6 +743,21 @@ jj                   ideavim insert        escape
 jk                   ideavim insert        escape
 ```
 
+## lazygit
+
+Config: `lazygit/config.yml`
+
+```text
+a                    lazygit worktrees  create worktree
+a                    lazygit localBranches create worktree menu
+w                    lazygit worktreeMenu create worktree for selected local branch
+n                    lazygit worktreeMenu create new branch and worktree from selected local branch
+a                    lazygit remoteBranches create local branch and worktree from selected remote branch
+a                    lazygit commits    create branch and worktree from selected commit
+a                    lazygit reflogCommits create branch and worktree from selected reflog entry
+a                    lazygit tags       create branch and worktree from selected tag
+```
+
 ## yazi
 
 Config: `yazi/keymap.toml`
